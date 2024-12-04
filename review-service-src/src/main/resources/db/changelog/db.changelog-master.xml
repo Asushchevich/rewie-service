@@ -7,5 +7,7 @@
     <preConditions>
         <dbms type="postgresql"/>
     </preConditions>
+    
+    <include file="/db/changelog/changeset/2024.12.03/create-table-mentor.xml"/>
 
 </databaseChangeLog>
