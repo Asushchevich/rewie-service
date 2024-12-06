@@ -9,5 +9,5 @@
     </preConditions>
     
     <include file="/db/changelog/changeset/2024.12.03/create-table-mentor.xml"/>
-
+    <include file="/db/changelog/changeset/2024.12.05/create-table-slot.xml"/>
 </databaseChangeLog>

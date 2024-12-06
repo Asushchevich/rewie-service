@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+    <preConditions>
+        <dbms type="postgresql"/>
+    </preConditions>
+
+    <changeSet id="2024-12-05-create-table-slot" author="SergeyKuznecow">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="slot"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="slot">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="mentor_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="from" type="TIME">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="to" type="TIME">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="slot"
+                baseColumnNames="mentor_id"
+                referencedTableName="mentor"
+                referencedColumnNames="id"
+                constraintName="fk_slot_mentor"/>
+
+        <sql>
+            ALTER TABLE slot
+                ADD CONSTRAINT chk_slot_duration CHECK (
+                    EXTRACT(EPOCH FROM ("to" - "from")) = 3600
+                    );
+        </sql>
+
+    </changeSet>
+
+</databaseChangeLog>
