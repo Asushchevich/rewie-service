@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+    <preConditions>
+        <dbms type="postgresql"/>
+    </preConditions>
+
+    <changeSet id="2024-12-10-create-table-group_to_mentor" author="Svyatoslav Prohorenkov">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="group_to_mentor"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="group_to_mentor">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="group_name" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="mentor_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="group_to_mentor"
+                baseColumnNames="mentor_id"
+                referencedTableName="mentor"
+                referencedColumnNames="id"
+                constraintName="fk_group_to_mentor_mentor_id"/>
+    </changeSet>
+
+</databaseChangeLog>
