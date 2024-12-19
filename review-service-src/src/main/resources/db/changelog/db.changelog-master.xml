@@ -2,7 +2,7 @@
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
 
     <preConditions>
         <dbms type="postgresql"/>
@@ -11,4 +11,5 @@
     <include file="/db/changelog/changeset/2024.12.03/create-table-mentor.xml"/>
     <include file="/db/changelog/changeset/2024.12.05/create-table-slot.xml"/>
     <include file="/db/changelog/changeset/2024.12.10/create-table-group_to_mentor.xml"/>
+    <include file="/db/changelog/changeset/2024.12.10/create-table-review.xml"/>
 </databaseChangeLog>

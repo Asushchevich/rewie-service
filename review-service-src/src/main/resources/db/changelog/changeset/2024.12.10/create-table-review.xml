@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+    <changeSet id="2024-12-10-create-table-review" author="Buchackiy Stanislav">
+
+        <createTable tableName="review" schemaName="review_service">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="mentor_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="topic_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="slot_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="feedback" type="TEXT">
+                <constraints nullable="true"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <sql>
+            ALTER TABLE review_service.review
+                ADD CONSTRAINT chk_review_status
+                    CHECK (status IN ('CREATED', 'COMPLETED', 'CANCELED', 'FAILED'));
+        </sql>
+
+        <addForeignKeyConstraint
+                baseTableName="review"
+                baseColumnNames="mentor_id"
+                referencedTableName="mentor"
+                referencedColumnNames="id"
+                constraintName="fk_review_mentor"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="review"
+                baseColumnNames="slot_id"
+                referencedTableName="slot"
+                referencedColumnNames="id"
+                constraintName="fk_review_slot"
+                onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>
