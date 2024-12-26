@@ -1,0 +1,28 @@
+mentor:
+  - id: 550e8400-e29b-41d4-a716-446655440000
+    is_archived: false
+    first_name: "Иван"
+    middle_name: "Иванович"
+    last_name: "Иванов"
+    created_at: 2023-09-30T12:00:00
+    updated_at: 2023-09-30T12:00:00
+
+slot:
+  - id: d9500bdc-838c-47e4-9868-b0574df62981
+    mentor_id: 550e8400-e29b-41d4-a716-446655440000
+    date: "2024-12-31"
+    start_time: "12:00:00"
+    end_time: "13:00:00"
+    created_at: 2024-12-31T23:59:59
+    updated_at: 2025-01-01T23:59:59
+
+review:
+  - id: 1a52748c-095b-4d08-9f7e-11b13481d5f2
+    user_id: 01a6a461-ea39-4f7b-b689-93a0ed7eec81
+    mentor_id: 550e8400-e29b-41d4-a716-446655440000
+    topic_id: f439d15d-1912-42cb-8f71-d777fad96f82
+    slot_id: d9500bdc-838c-47e4-9868-b0574df62981
+    status: "CREATED"
+    feedback: "test2"
+    created_at: "2024-12-24 19:28:53.123182"
+    updated_at: "2024-12-24 19:35:53.123182"

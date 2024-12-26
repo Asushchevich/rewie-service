@@ -2,7 +2,7 @@
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
 
     <preConditions>
         <dbms type="postgresql"/>
@@ -28,11 +28,11 @@
                 <constraints nullable="false"/>
             </column>
 
-            <column name="from" type="TIME">
+            <column name="start_time" type="TIME">
                 <constraints nullable="false"/>
             </column>
 
-            <column name="to" type="TIME">
+            <column name="end_time" type="TIME">
                 <constraints nullable="false"/>
             </column>
 
@@ -55,7 +55,7 @@
         <sql>
             ALTER TABLE slot
                 ADD CONSTRAINT chk_slot_duration CHECK (
-                    EXTRACT(EPOCH FROM ("to" - "from")) = 3600
+                    EXTRACT(EPOCH FROM ("end_time" - "start_time")) = 3600
                     );
         </sql>
 
