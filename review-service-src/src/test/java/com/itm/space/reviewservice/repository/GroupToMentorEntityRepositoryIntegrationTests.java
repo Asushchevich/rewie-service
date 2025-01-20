@@ -32,8 +32,8 @@ class GroupToMentorEntityRepositoryIntegrationTests extends BaseIntegrationTest 
         MentorEntity mentorEntity = mentorEntityRepository.findById(UUID.fromString("550e8400-e29b-41d4-a716-446655440000")).orElse(null);
 
         GroupToMentorEntity groupToMentorEntity = GroupToMentorEntity.builder()
-                .group_name(UUID.fromString("de3d9106-3f7b-4a8b-9607-ca9aa39b333a"))
-                .mentor_id(mentorEntity)
+                .groupName(UUID.fromString("de3d9106-3f7b-4a8b-9607-ca9aa39b333a"))
+                .mentorId(mentorEntity)
                 .build();
 
         groupToMentorEntityRepository.save(groupToMentorEntity);
@@ -52,7 +52,7 @@ class GroupToMentorEntityRepositoryIntegrationTests extends BaseIntegrationTest 
     public void givenUpdatedEntity_whenGetById_thenGetUpdatedReview() {
 
         GroupToMentorEntity groupToMentorEntity = groupToMentorEntityRepository.findById(UUID.fromString("adf50f3f-751b-4e2b-876d-2fd3dbc64b0d")).orElse(null);
-        groupToMentorEntity.setGroup_name(UUID.fromString("55054007-9b6f-45c3-9f37-6b1bb2517764"));
+        groupToMentorEntity.setGroupName(UUID.fromString("55054007-9b6f-45c3-9f37-6b1bb2517764"));
 
         GroupToMentorEntity updatedGroupToMentorEntity = groupToMentorEntityRepository.save(groupToMentorEntity);
 
@@ -60,6 +60,6 @@ class GroupToMentorEntityRepositoryIntegrationTests extends BaseIntegrationTest 
                 findById(updatedGroupToMentorEntity.getId()).orElse(null);
 
         assertThat(receivedGroupToMentorEntity).isNotNull();
-        assertThat(receivedGroupToMentorEntity.getGroup_name()).isEqualTo(updatedGroupToMentorEntity.getGroup_name());
+        assertThat(receivedGroupToMentorEntity.getGroupName()).isEqualTo(updatedGroupToMentorEntity.getGroupName());
     }
 }

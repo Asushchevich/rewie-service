@@ -31,16 +31,16 @@ public class Slot extends BaseEntity {
 
     @ManyToOne
     @JoinColumn(name = "mentor_id", referencedColumnName = "id", nullable = false)
-    private MentorEntity mentor_id;
+    private MentorEntity mentorId;
 
     @Column(name = "date", nullable = false)
     private LocalDate date;
 
     @Column(name = "start_time", nullable = false)
-    private LocalTime start_time;
+    private LocalTime startTime;
 
     @Column(name = "end_time", nullable = false)
-    private LocalTime end_time;
+    private LocalTime endTime;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -50,6 +50,6 @@ public class Slot extends BaseEntity {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @OneToOne(mappedBy = "slot_id", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "slotId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private ReviewEntity reviewEntity;
 }

@@ -18,16 +18,16 @@ class MentorEntityRepositoryIntegrationTests extends BaseIntegrationTest {
     public void givenCreatedMentor_whenGetById_thenCreatedAtIsNotNull() {
 
         MentorEntity mentor = MentorEntity.builder()
-                .is_archived(false)
-                .first_name("test_first_name")
-                .middle_name("test_middle_name")
-                .last_name("test_last_name")
+                .isArchived(false)
+                .firstName("test_first_name")
+                .middleName("test_middle_name")
+                .lastName("test_last_name")
                 .build();
         mentorEntityRepository.save(mentor);
 
         MentorEntity receivedMentor = mentorEntityRepository.findById(mentor.getId()).orElse(null);
 
-        assertThat(receivedMentor.getCreated_at()).isNotNull();
+        assertThat(receivedMentor.getCreatedAt()).isNotNull();
     }
 
     @Test
@@ -35,19 +35,19 @@ class MentorEntityRepositoryIntegrationTests extends BaseIntegrationTest {
     public void givenUpdatedMentor_whenGetById_thenUpdatedAtChanged() {
 
         MentorEntity mentor = MentorEntity.builder()
-                .is_archived(false)
-                .first_name("test_first_name")
-                .middle_name("test_middle_name")
-                .last_name("test_last_name")
+                .isArchived(false)
+                .firstName("test_first_name")
+                .middleName("test_middle_name")
+                .lastName("test_last_name")
                 .build();
         mentorEntityRepository.save(mentor);
         MentorEntity mentorToUpdate = mentorEntityRepository.findById(mentor.getId()).orElse(null);
-        mentorToUpdate.setFirst_name("changed_name");
+        mentorToUpdate.setFirstName("changed_name");
         mentorEntityRepository.save(mentorToUpdate);
 
         MentorEntity updatedMentor = mentorEntityRepository.findById(mentorToUpdate.getId()).orElse(null);
 
         assertThat(updatedMentor).isNotNull();
-        assertThat(updatedMentor.getUpdated_at()).isNotEqualTo(mentorToUpdate.getUpdated_at());
+        assertThat(updatedMentor.getUpdatedAt()).isNotEqualTo(mentorToUpdate.getUpdatedAt());
     }
 }

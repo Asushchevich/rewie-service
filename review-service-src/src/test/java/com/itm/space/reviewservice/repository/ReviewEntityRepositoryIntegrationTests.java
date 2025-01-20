@@ -37,10 +37,10 @@ class ReviewEntityRepositoryIntegrationTests extends BaseIntegrationTest {
         Slot slot = slotRepository.findById(UUID.fromString("d9500bdc-838c-47e4-9868-b0574df62981")).orElse(null);
 
         ReviewEntity reviewEntity = ReviewEntity.builder().
-                user_id(UUID.fromString("01a6a461-ea39-4f7b-b689-93a0ed7eec81"))
-                .mentor_id(mentorEntity)
-                .topic_id(UUID.fromString("f439d15d-1912-42cb-8f71-d777fad96f82"))
-                .slot_id(slot)
+                userId(UUID.fromString("01a6a461-ea39-4f7b-b689-93a0ed7eec81"))
+                .mentorId(mentorEntity)
+                .topicId(UUID.fromString("f439d15d-1912-42cb-8f71-d777fad96f82"))
+                .slotId(slot)
                 .status(ReviewStatus.CREATED)
                 .feedback("test")
                 .build();
@@ -51,7 +51,7 @@ class ReviewEntityRepositoryIntegrationTests extends BaseIntegrationTest {
         assertThat(receivedReviewEntity).isNotNull();
         assertThat(receivedReviewEntity.getStatus()).isEqualTo(reviewEntity.getStatus());
         assertThat(receivedReviewEntity.getFeedback()).isEqualTo(reviewEntity.getFeedback());
-        assertThat(receivedReviewEntity.getCreated_at()).isNotNull();
+        assertThat(receivedReviewEntity.getCreatedAt()).isNotNull();
     }
 
     @Test
@@ -69,6 +69,6 @@ class ReviewEntityRepositoryIntegrationTests extends BaseIntegrationTest {
 
         assertThat(receivedReview).isNotNull();
         assertThat(receivedReview.getFeedback()).isEqualTo("test2");
-        assertThat(receivedReview.getUpdated_at()).isNotEqualTo(reviewEntity.getUpdated_at());
+        assertThat(receivedReview.getUpdatedAt()).isNotEqualTo(reviewEntity.getUpdatedAt());
     }
 }

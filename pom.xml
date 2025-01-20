@@ -38,7 +38,7 @@
         <testcontainers-keycloak.version>2.4.0</testcontainers-keycloak.version>
         <assertj.version>3.24.2</assertj.version>
         <shedlock.version>5.2.0</shedlock.version>
-        <itm-platform-common-models.version>0.0.27-SNAPSHOT</itm-platform-common-models.version>
+        <itm-platform-common-models.version>0.0.28-SNAPSHOT</itm-platform-common-models.version>
         <wiremock.version>3.0.1</wiremock.version>
         <java-jwt.version>4.2.0</java-jwt.version>
         <wiremock.version>3.0.1</wiremock.version>

@@ -33,18 +33,18 @@ import java.util.UUID;
 public class ReviewEntity extends BaseEntity {
 
     @Column(name = "user_id", nullable = false)
-    private UUID user_id;
+    private UUID userId;
 
     @ManyToOne
     @JoinColumn(name = "mentor_id", referencedColumnName = "id", nullable = false)
-    private MentorEntity mentor_id;
+    private MentorEntity mentorId;
 
     @Column(name = "topic_id", nullable = false)
-    private UUID topic_id;
+    private UUID topicId;
 
     @OneToOne
     @JoinColumn(name = "slot_id", referencedColumnName = "id", nullable = false)
-    private Slot slot_id;
+    private Slot slotId;
 
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
@@ -56,10 +56,10 @@ public class ReviewEntity extends BaseEntity {
     @Column(name = "created_at", nullable = false)
     @CreationTimestamp
     @Setter(AccessLevel.NONE)
-    private Instant created_at;
+    private Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
     @UpdateTimestamp
     @Setter(AccessLevel.NONE)
-    private Instant updated_at;
+    private Instant updatedAt;
 }

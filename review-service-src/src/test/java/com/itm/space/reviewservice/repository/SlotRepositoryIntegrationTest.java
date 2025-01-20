@@ -31,10 +31,10 @@ class SlotRepositoryIntegrationTest extends BaseIntegrationTest {
         MentorEntity mentorEntity = mentorEntityRepository.findById(UUID.fromString("550e8400-e29b-41d4-a716-446655440000")).orElse(null);
 
         Slot slot = Slot.builder()
-                .mentor_id(mentorEntity)
+                .mentorId(mentorEntity)
                 .date(LocalDate.now())
-                .start_time(LocalTime.now())
-                .end_time(LocalTime.now().plusHours(1))
+                .startTime(LocalTime.now())
+                .endTime(LocalTime.now().plusHours(1))
                 .build();
         slotRepository.save(slot);
 
@@ -53,15 +53,15 @@ class SlotRepositoryIntegrationTest extends BaseIntegrationTest {
         Slot slot = slotRepository.findById(UUID.fromString("d9500bdc-838c-47e4-9868-b0574df62981")).orElse(null);
         assertThat(slot).isNotNull();
 
-        slot.setStart_time(LocalTime.parse("14:00:00"));
-        slot.setEnd_time(LocalTime.parse("15:00:00"));
+        slot.setStartTime(LocalTime.parse("14:00:00"));
+        slot.setEndTime(LocalTime.parse("15:00:00"));
         slotRepository.save(slot);
 
         Slot receivedSlot = slotRepository.findById(slot.getId()).orElse(null);
 
         assertThat(receivedSlot).isNotNull();
-        assertThat(receivedSlot.getStart_time()).isEqualTo(LocalTime.parse("14:00:00"));
-        assertThat(receivedSlot.getEnd_time()).isEqualTo(LocalTime.parse("15:00:00"));
+        assertThat(receivedSlot.getStartTime()).isEqualTo(LocalTime.parse("14:00:00"));
+        assertThat(receivedSlot.getEndTime()).isEqualTo(LocalTime.parse("15:00:00"));
         assertThat(receivedSlot.getUpdatedAt()).isNotEqualTo(slot.getUpdatedAt());
     }
 }

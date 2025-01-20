@@ -1,0 +1,58 @@
+mentor:
+  - id: 8da8ac28-9a05-491d-b49f-edc720ffe7ea
+    is_archived: false
+    first_name: "Иван"
+    middle_name: "Иванович"
+    last_name: "Иванов"
+    created_at: 2023-09-30T12:00:00
+    updated_at: 2023-09-30T12:00:00
+
+slot:
+  - id: 550e8400-e29b-41d4-a716-446655440002
+    mentor_id: 8da8ac28-9a05-491d-b49f-edc720ffe7ea
+    date: 2023-10-01
+    start_time: "01:00:00"
+    end_time: "02:00:00"
+
+  - id: 550e8400-e29b-41d4-a716-446655440003
+    mentor_id: 8da8ac28-9a05-491d-b49f-edc720ffe7ea
+    date: 2023-10-01
+    start_time: "01:00:00"
+    end_time: "02:00:00"
+
+  - id: 550e8400-e29b-41d4-a716-446655440004
+    mentor_id: 8da8ac28-9a05-491d-b49f-edc720ffe7ea
+    date: 2023-10-01
+    start_time: "01:00:00"
+    end_time: "02:00:00"
+
+review:
+  - id: 123e4567-e89b-12d3-a456-426614174000
+    user_id: 550e8400-e29b-41d4-a716-446655440000
+    mentor_id: 8da8ac28-9a05-491d-b49f-edc720ffe7ea
+    topic_id: 550e8400-e29b-41d4-a716-446655440001
+    slot_id: 550e8400-e29b-41d4-a716-446655440002
+    status: "CREATED"
+    feedback: "First Отличный отзыв"
+    created_at: 2023-09-30T12:00:00
+    updated_at: 2023-09-30T12:00:00
+
+  - id: 123e4567-e89b-12d3-a456-426614174001
+    user_id: 550e8400-e29b-41d4-a716-446655440000
+    mentor_id: 8da8ac28-9a05-491d-b49f-edc720ffe7ea
+    topic_id: 550e8400-e29b-41d4-a716-446655440003
+    slot_id: 550e8400-e29b-41d4-a716-446655440003
+    status: "COMPLETED"
+    feedback: "Second Отличный отзыв"
+    created_at: 2023-09-30T12:00:00
+    updated_at: 2023-09-30T12:00:00
+
+  - id: 123e4567-e89b-12d3-a456-426614174002
+    user_id: 550e8400-e29b-41d4-a716-446655440000
+    mentor_id: 8da8ac28-9a05-491d-b49f-edc720ffe7ea
+    topic_id: 550e8400-e29b-41d4-a716-446655440005
+    slot_id: 550e8400-e29b-41d4-a716-446655440004
+    status: "CANCELED"
+    feedback: "Third Отличный отзыв"
+    created_at: 2023-09-30T12:00:00
+    updated_at: 2023-09-30T12:00:00

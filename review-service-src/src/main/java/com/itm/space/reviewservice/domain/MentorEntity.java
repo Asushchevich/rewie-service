@@ -30,33 +30,33 @@ import java.util.List;
 public class MentorEntity extends BaseEntity {
 
     @Column(name = "is_archived", nullable = false, columnDefinition = "false")
-    private boolean is_archived;
+    private boolean isArchived;
 
     @Column(name = "first_name", nullable = false)
-    private String first_name;
+    private String firstName;
 
     @Column(name = "middle_name", nullable = false)
-    private String middle_name;
+    private String middleName;
 
     @Column(name = "last_name", nullable = false)
-    private String last_name;
+    private String lastName;
 
     @Column(name = "created_at", nullable = false)
     @CreationTimestamp
     @Setter(AccessLevel.NONE)
-    private Instant created_at;
+    private Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
     @UpdateTimestamp
     @Setter(AccessLevel.NONE)
-    private Instant updated_at;
+    private Instant updatedAt;
 
-    @OneToMany(mappedBy = "mentor_id", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "mentorId", cascade = CascadeType.ALL)
     private List<Slot> slotEntities;
 
-    @OneToMany(mappedBy = "mentor_id", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "mentorId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<ReviewEntity> reviews;
 
-    @OneToMany(mappedBy = "mentor_id", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "mentorId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<GroupToMentorEntity> groups;
 }

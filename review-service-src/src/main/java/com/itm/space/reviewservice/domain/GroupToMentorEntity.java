@@ -25,9 +25,9 @@ import java.util.UUID;
 public class GroupToMentorEntity extends BaseEntity {
 
     @Column(name = "group_name", nullable = false)
-    private UUID group_name;
+    private UUID groupName;
 
     @ManyToOne
     @JoinColumn(name = "mentor_id", referencedColumnName = "id", nullable = false)
-    private MentorEntity mentor_id;
+    private MentorEntity mentorId;
 }
