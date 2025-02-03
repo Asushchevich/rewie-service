@@ -43,6 +43,8 @@ spring:
       auto-commit-interval: 100ms
       properties:
         spring.json.trusted.packages: '*'
+    topic:
+      review-events: review-events
 
 management:
   endpoints:
