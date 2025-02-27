@@ -75,5 +75,18 @@ public class RestExceptionHandler {
                 ex.getMessage()
         );
         return new ResponseEntity<>(error, status);
+
+    }
+
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(SlotsNotFoundException.class)
+    public ResponseEntity<HttpErrorResponse> handleSlotsNotFoundException(SlotsNotFoundException ex) {
+        HttpStatus status = HttpStatus.NOT_FOUND;
+        HttpErrorResponse error = new HttpErrorResponse(
+                status.value(),
+                status.getReasonPhrase(),
+                ex.getMessage()
+        );
+        return new ResponseEntity<>(error, status);
     }
 }

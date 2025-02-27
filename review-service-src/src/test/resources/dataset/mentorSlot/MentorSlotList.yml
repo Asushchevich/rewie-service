@@ -1,0 +1,27 @@
+mentor:
+  - id: 2097558c-870b-479f-a790-f35227960902
+    is_archived: false
+    first_name: 87b608a9-302e-4387-a5f4-fd35969cdc23
+    middle_name: 4044e14c-8b5f-4f07-a62c-90cdbdddfeef
+    last_name: "Ivanov"
+    created_at: 2023-09-30T12:00:00
+    updated_at: 2023-09-30T12:00:00
+
+slot:
+  - id: 1111dd8c-875b-479f-a790-f35227960902
+    mentor_id: 2097558c-870b-479f-a790-f35227960902
+    date: "2024-06-12"
+    start_time: "20:55:15"
+    end_time: "21:55:15"
+
+  - id: 1221dd8c-875b-479f-a790-f35227960902
+    mentor_id: 2097558c-870b-479f-a790-f35227960902
+    date: "2024-06-12"
+    start_time: "21:55:15"
+    end_time: "22:55:15"
+
+  - id: 1331dd8c-875b-479f-a790-f35227960902
+    mentor_id: 2097558c-870b-479f-a790-f35227960902
+    date: "2024-06-12"
+    start_time: "22:55:15"
+    end_time: "23:55:15"
