@@ -7,6 +7,7 @@ import com.itm.space.reviewservice.exception.SlotsNotFoundException;
 import com.itm.space.reviewservice.mapper.SlotsMapper;
 import com.itm.space.reviewservice.repository.SlotRepository;
 import com.itm.space.reviewservice.service.impl.SlotServiceImpl;
+import com.itm.space.reviewservice.util.SecurityUtil;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -40,7 +41,7 @@ public class SlotServiceImplTest {
     private SlotsMapper slotsMapper;
 
     @Mock
-    private MentorEntity mentorEntity;
+    private SecurityUtil securityUtil;
 
     @InjectMocks
     private SlotServiceImpl slotService;
@@ -48,11 +49,14 @@ public class SlotServiceImplTest {
     @Test
     @DisplayName("Успешный возврат списка слотов для ментора")
     void availableSlots_shouldReturnListOfSlotResponses_whenSlotsExist() {
-        UUID mentorId = UUID.randomUUID();
+        UUID userId = UUID.randomUUID();
         UUID id = UUID.randomUUID();
         LocalDate date = LocalDate.of(2024, 6, 12);
         LocalTime startTime = LocalTime.of(10, 0);
         LocalTime endTime = LocalTime.of(11, 0);
+
+        MentorEntity mentorEntity = new MentorEntity();
+        mentorEntity.setId(userId);
 
         Slot slot = new Slot();
         slot.setId(id);
@@ -63,44 +67,41 @@ public class SlotServiceImplTest {
 
         SlotResponse slotResponse = new SlotResponse();
         slotResponse.setId(id);
-        slotResponse.setMentorId(mentorId);
+        slotResponse.setMentorId(userId);
         slotResponse.setDate(date);
         slotResponse.setStartTime(startTime);
         slotResponse.setEndTime(endTime);
 
-        when(slotRepository.findByMentorId(mentorId)).thenReturn(List.of(slot));
+        when(securityUtil.getUserId()).thenReturn(userId);
+        when(slotRepository.findByMentorId(userId)).thenReturn(List.of(slot));
         when(slotsMapper.toSlotResponse(slot)).thenReturn(slotResponse);
 
-        Principal principal = mock(Principal.class);
-        when(principal.getName()).thenReturn(mentorId.toString());
-
-        List<SlotResponse> result = slotService.availableSlots(principal);
+        List<SlotResponse> result = slotService.availableSlots(mock(Principal.class));
 
         assertNotNull(result);
         assertEquals(1, result.size());
         assertEquals(slotResponse, result.get(0));
 
-        verify(slotRepository, times(1)).findByMentorId(mentorId);
+        verify(slotRepository, times(1)).findByMentorId(userId);
         verify(slotsMapper, times(1)).toSlotResponse(slot);
     }
 
     @Test
     @DisplayName("Бросается SlotsNotFoundException, если слоты не найдены")
     void availableSlots_shouldThrowSlotsNotFoundException_whenNoSlotsExist() {
-        UUID mentorId = UUID.randomUUID();
+        UUID userId = UUID.randomUUID();
 
-        when(slotRepository.findByMentorId(mentorId)).thenReturn(List.of());
-
-        Principal principal = mock(Principal.class);
-        when(principal.getName()).thenReturn(mentorId.toString());
+        // Мокаем метод getUserId() в SecurityUtil
+        when(securityUtil.getUserId()).thenReturn(userId);
+        when(slotRepository.findByMentorId(userId)).thenReturn(List.of());
 
         SlotsNotFoundException exception = assertThrows(SlotsNotFoundException.class,
-                () -> slotService.availableSlots(principal)
+                () -> slotService.availableSlots(mock(Principal.class))
         );
         assertNotNull(exception);
         assertEquals("Слотов для данного ментора не найдено", exception.getMessage());
 
-        verify(slotRepository, times(1)).findByMentorId(mentorId);
+        verify(slotRepository, times(1)).findByMentorId(userId);
         verify(slotsMapper, never()).toSlotResponse(any());
     }
 }
