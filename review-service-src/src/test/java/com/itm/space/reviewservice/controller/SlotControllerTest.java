@@ -84,6 +84,6 @@ public class SlotControllerTest extends BaseIntegrationTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code", is(404)))
                 .andExpect(jsonPath("$.type", is("Not Found")))
-                .andExpect(jsonPath("$.message", is("Слотов для данного ментора не найдено")));
+                .andExpect(jsonPath("$.message", is("Slot not found: Слотов для данного ментора не найдено")));
     }
 }

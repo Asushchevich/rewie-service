@@ -53,21 +53,11 @@ public class RestExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler({ReviewNotFoundException.class, SlotsNotFoundException.class})
     public ResponseEntity<HttpErrorResponse> handlePlatformException(Exception ex) {
-        HttpStatus status = null;
-        String message = ex.getMessage();
-
-        if (ex instanceof SlotsNotFoundException) {
-            status = HttpStatus.NOT_FOUND;
-            message = ex.getMessage();
-        } else if (ex instanceof ReviewNotFoundException) {
-            status = HttpStatus.NOT_FOUND;
-            message = "Review not found" + ex.getMessage();
-        }
-
+        HttpStatus status = HttpStatus.NOT_FOUND;
         HttpErrorResponse error = new HttpErrorResponse(
                 status.value(),
                 status.getReasonPhrase(),
-                message
+                ex.getMessage()
         );
         return new ResponseEntity<>(error, status);
     }

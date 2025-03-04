@@ -7,5 +7,5 @@ import java.util.List;
 import java.util.UUID;
 
 public interface SlotRepository extends JpaRepository<Slot, UUID> {
-    List<Slot> findByMentor_Id(UUID mentorIdId);
+    List<Slot> findByMentorId(UUID mentorId);
 }

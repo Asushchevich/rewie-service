@@ -6,6 +6,7 @@ import com.itm.space.reviewservice.exception.SlotsNotFoundException;
 import com.itm.space.reviewservice.mapper.SlotsMapper;
 import com.itm.space.reviewservice.repository.SlotRepository;
 import com.itm.space.reviewservice.service.SlotService;
+import com.itm.space.reviewservice.util.SecurityUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,15 +21,15 @@ public class SlotServiceImpl implements SlotService {
 
     private final SlotRepository slotsRepository;
     private final SlotsMapper slotsMapper;
+    private final SecurityUtil securityUtil;
 
     @Override
     public List<SlotResponse> availableSlots(Principal principal) {
-        UUID uuid = UUID.fromString(principal.getName());
-        List<Slot> slots = slotsRepository.findByMentor_Id(uuid);
+        UUID userId = securityUtil.getUserId();
+        List<Slot> slots = slotsRepository.findByMentorId(userId);
         if (slots.isEmpty()) {
             throw new SlotsNotFoundException("Слотов для данного ментора не найдено");
         }
-
         return slots.stream()
                 .map(slotsMapper::toSlotResponse)
                 .collect(Collectors.toList());

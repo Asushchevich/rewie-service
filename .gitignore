@@ -24,6 +24,7 @@ target/
 
 # JetBrains IDE
 .idea/
+application-local.yml
 *.iml
 
 # Unit test reports

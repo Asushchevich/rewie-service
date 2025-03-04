@@ -17,7 +17,6 @@ import java.util.List;
 @Tag(name = "SlotController", description = "API для получения ревью пользователем")
 @PreAuthorize("hasRole('MENTOR')")
 @RequestMapping(ApiConstant.SLOTS_URL)
-
 public interface SlotController {
     @Operation(
             summary = "Получение слотов менторов",
@@ -31,7 +30,6 @@ public interface SlotController {
             @ApiResponse(responseCode = "404", description = "Слоты отсутствуют"),
             @ApiResponse(responseCode = "500", description = "Внутренняя ошибка сервера")
     })
-
     @GetMapping
     ResponseEntity<List<SlotResponse>> getSlotsFromMentor(Principal principal);
 }
