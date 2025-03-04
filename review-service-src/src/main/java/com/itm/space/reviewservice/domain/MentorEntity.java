@@ -51,7 +51,7 @@ public class MentorEntity extends BaseEntity {
     @Setter(AccessLevel.NONE)
     private Instant updatedAt;
 
-    @OneToMany(mappedBy = "mentorId", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "mentor", cascade = CascadeType.ALL)
     private List<Slot> slotEntities;
 
     @OneToMany(mappedBy = "mentorId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)

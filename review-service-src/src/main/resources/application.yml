@@ -26,8 +26,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-#          issuer-uri: https://keycloak.migration.it-mentor.space/realms/ITM-Platform
-          issuer-uri: http://localhost:8080/realms/ITM-Platform
+          issuer-uri: https://keycloak.migration.it-mentor.space/realms/ITM-Platform
 
   kafka:
     bootstrap-servers: ${KAFKA_HOST:localhost:9092}

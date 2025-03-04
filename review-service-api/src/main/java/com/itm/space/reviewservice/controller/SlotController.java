@@ -9,13 +9,16 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.security.Principal;
 import java.util.List;
 
 @Tag(name = "SlotController", description = "API для получения ревью пользователем")
 @PreAuthorize("hasRole('MENTOR')")
-public interface SlotController {
+@RequestMapping(ApiConstant.SLOTS_URL)
 
+public interface SlotController {
     @Operation(
             summary = "Получение слотов менторов",
             description = "Получение всех слотов менторов."
@@ -28,6 +31,7 @@ public interface SlotController {
             @ApiResponse(responseCode = "404", description = "Слоты отсутствуют"),
             @ApiResponse(responseCode = "500", description = "Внутренняя ошибка сервера")
     })
-    @GetMapping(ApiConstant.SLOTS_URL)
-    ResponseEntity<List<SlotResponse>> getSlotsFromMentor();
+
+    @GetMapping
+    ResponseEntity<List<SlotResponse>> getSlotsFromMentor(Principal principal);
 }

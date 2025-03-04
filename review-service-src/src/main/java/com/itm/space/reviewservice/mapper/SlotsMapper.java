@@ -8,10 +8,6 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface SlotsMapper {
 
-    @Mapping(target = "mentorId", source = "entity.mentorId.id")
-    @Mapping(target = "id", source = "entity.id")
-    @Mapping(target = "date", source = "entity.date")
-    @Mapping(target = "startTime", source = "entity.startTime")
-    @Mapping(target = "endTime", source = "entity.endTime")
+    @Mapping(target = "mentorId", source = "entity.mentor.id")
     SlotResponse toSlotResponse(Slot entity);
 }

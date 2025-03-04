@@ -38,7 +38,7 @@ public class SlotControllerTest extends BaseIntegrationTest {
     @MethodSource("slotProvider")
     @DisplayName("Получение всех установленных слотов ментором, если слот свободен - 200")
     @DataSet(value = "dataset/mentorSlot/MentorSlotList.yml", cleanBefore = true, cleanAfter = true)
-    @WithMockUser(roles = "MENTOR")
+    @WithMockUser(username = "2097558c-870b-479f-a790-f35227960902",roles = "MENTOR")
     @SneakyThrows
     void getMentorSlots_shouldReturnAllSlots(int index, String id, String mentorId, String date, String startTime, String endTime) {
 
@@ -74,9 +74,9 @@ public class SlotControllerTest extends BaseIntegrationTest {
     }
 
     @Test
-    @DisplayName("Слоты не найден - 404")
+    @DisplayName("Слоты не найдены - 404")
     @DataSet(value = "dataset/mentorSlot/MentorWithoutSlot.yml", cleanBefore = true, cleanAfter = true)
-    @WithMockUser(roles = "MENTOR")
+    @WithMockUser(username = "2097558c-870b-479f-a790-f35227960902", roles = "MENTOR")
     @SneakyThrows
     void getMentorSlotsNotFound() {
         mockMvc.perform(get(ApiConstant.SLOTS_URL)
@@ -84,6 +84,6 @@ public class SlotControllerTest extends BaseIntegrationTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code", is(404)))
                 .andExpect(jsonPath("$.type", is("Not Found")))
-                .andExpect(jsonPath("$.message", is("Задача не найдена")));
+                .andExpect(jsonPath("$.message", is("Слотов для данного ментора не найдено")));
     }
 }

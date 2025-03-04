@@ -31,7 +31,7 @@ class SlotRepositoryIntegrationTest extends BaseIntegrationTest {
         MentorEntity mentorEntity = mentorEntityRepository.findById(UUID.fromString("550e8400-e29b-41d4-a716-446655440000")).orElse(null);
 
         Slot slot = Slot.builder()
-                .mentorId(mentorEntity)
+                .mentor(mentorEntity)
                 .date(LocalDate.now())
                 .startTime(LocalTime.now())
                 .endTime(LocalTime.now().plusHours(1))
