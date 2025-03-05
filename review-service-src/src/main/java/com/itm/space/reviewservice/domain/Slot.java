@@ -31,7 +31,7 @@ public class Slot extends BaseEntity {
 
     @ManyToOne
     @JoinColumn(name = "mentor_id", referencedColumnName = "id", nullable = false)
-    private MentorEntity mentorId;
+    private MentorEntity mentor;
 
     @Column(name = "date", nullable = false)
     private LocalDate date;

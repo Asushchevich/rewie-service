@@ -1,9 +1,12 @@
 package com.itm.space.reviewservice.util;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -34,10 +37,12 @@ public class SecurityUtil {
 
     public UUID getUserId() {
 
-        return UUID.fromString(((UserDetails) SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getPrincipal())
-                .getUsername());
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication instanceof JwtAuthenticationToken) {
+            Jwt jwt = (Jwt) authentication.getPrincipal();
+            return UUID.fromString(jwt.getSubject());
+        }
+        throw new AccessDeniedException("Пользователь не аутентифицирован");
     }
 }
